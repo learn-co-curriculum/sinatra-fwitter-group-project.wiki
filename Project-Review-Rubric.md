@@ -33,3 +33,26 @@ def logged_in?
 end
 ```
 </pre>
+
+## Checking foreign key's to ensure user's are associated with tweets or not using association finder methods.
+
+Problem: The student manually checks `tweet.user_id == current_user.id` instead of only finding tweets for that user.
+
+Comment:
+
+<pre>
+Prefer to find tweets that are already only associated to the `current_user` than to manually check the `user_id` foreign key of the tweet against the `current_user.id`
+
+```ruby
+tweet = current_user.tweets.find_by(:id => params[:id])
+if tweet && tweet.destroy
+  redirect "/tweets"
+else
+  redirect "/tweets/#{tweet.id}"
+end
+```
+
+We're using the association collection method provided by [`has_many`](http://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html#method-i-has_many) to query the users tweets. 
+
+Note the usage of [`find_by`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find-by) vs [`find`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find). Had we used `find` here, ActiveRecord would raise an error in the event that we could not find a tweet associated with this user. `find_by` will allow this action to fail gracefully simply returning nil if the user is trying to delete a tweet that they do not have access to. 
+</pre>
