@@ -56,3 +56,13 @@ We're using the association collection method provided by [`has_many`](http://ap
 
 Note the usage of [`find_by`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find-by) vs [`find`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find). Had we used `find` here, ActiveRecord would raise an error in the event that we could not find a tweet associated with this user. `find_by` will allow this action to fail gracefully simply returning nil if the user is trying to delete a tweet that they do not have access to. 
 </pre>
+
+## Does not use `has_secure_password`
+
+Problem: Student does not use `has_secure_password`.
+
+Comment:
+
+<pre>
+You should be using [`has_secure_password`](http://api.rubyonrails.org/classes/ActiveModel/SecurePassword/ClassMethods.html#method-i-has_secure_password) to give user's passwords and be able to authenticate against them.
+</pre>
