@@ -86,3 +86,17 @@ Student implements all actions in `application_controller`
 <pre>
 This controller is overloaded. Consider separating your concerns by splitting some of these actions into separate controllers (i.e. a users controller and a tweets controller).
 </pre>
+
+## 6. Multi-step tweet creation
+
+### Problem:
+
+Student uses multiple steps to create tweet (content) and associate to user
+
+### Comment:
+<pre>
+The tweet creation and user association can both be accomplished in the same step.
+``` ruby
+@tweet = Tweet.new(content: params[:content], user: current_user)
+```
+</pre>
