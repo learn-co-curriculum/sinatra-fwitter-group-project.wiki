@@ -111,4 +111,22 @@ Student allows any user to edit an existing tweet.
 ### Comment:
 <pre>
 Shouldn't you verify a tweet belongs to the `current_user` before allowing them to edit?
+</pre>s
+
+## 8. Reinventing the `find_by` method
+
+### Problem:
+
+Student writes their own method to find a user by slug.
+
+### Comment:
+<pre>
+Instead of redefining your own `find_by_slug` method, you can utilize the existing ActiveRecord `find_by` method.
+
+```ruby
+def self.find_by_slug(slug)
+  User.find_by(slug: slug)
+end
+```
+This returns an ActiveRecord::Collection object, allowing you to chain additional ActiveRecord methods.
 </pre>
