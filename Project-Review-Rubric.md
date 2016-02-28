@@ -111,7 +111,7 @@ Student allows any user to edit an existing tweet.
 ### Comment:
 <pre>
 Shouldn't you verify a tweet belongs to the `current_user` before allowing them to edit?
-</pre>s
+</pre>
 
 ## 8. Reinventing the `find_by` method
 
