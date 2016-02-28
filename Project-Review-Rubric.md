@@ -101,3 +101,14 @@ The tweet creation and user association can both be accomplished in the same ste
 @tweet = Tweet.new(content: params[:content], user: current_user)
 ```
 </pre>
+
+## 7. Open tweet editing
+
+### Problem:
+
+Student allows any user to edit an existing tweet.
+
+### Comment:
+<pre>
+Shouldn't you verify a tweet belongs to the `current_user` before allowing them to edit?
+</pre>
