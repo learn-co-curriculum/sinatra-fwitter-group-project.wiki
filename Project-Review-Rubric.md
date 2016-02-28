@@ -130,3 +130,15 @@ end
 ```
 This returns an ActiveRecord::Collection object, allowing you to chain additional ActiveRecord methods.
 </pre>
+
+## 9. Including `.bundle` directory
+
+### Problem:
+
+Student submits pull request with over 3,000 files changed because the `.bundle` directory was included.
+
+### Comment:
+__Be sure to change both references to 'student' to the correct username.__
+<pre>
+Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
+</pre>
