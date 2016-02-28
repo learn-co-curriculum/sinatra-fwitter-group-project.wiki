@@ -72,7 +72,7 @@ Student does not use `has_secure_password`.
 ### Comment:
 
 <pre>
-You should be using [`has_secure_password`](http://api.rubyonrails.org/classes/ActiveModel/SecurePassword/ClassMethods.html#method-i-has_secure_password) to give user's passwords and be able to authenticate against them.
+You should be using [`has_secure_password`](http://api.rubyonrails.org/classes/ActiveModel/SecurePassword/ClassMethods.html#method-i-has_secure_password) to give users passwords and be able to authenticate against them.
 </pre>
 
 ## 5. Overloading ApplicationController
