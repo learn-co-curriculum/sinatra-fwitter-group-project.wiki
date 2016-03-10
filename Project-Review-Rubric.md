@@ -117,7 +117,7 @@ Shouldn't you verify a tweet belongs to the `current_user` before allowing them 
 
 ### Problem:
 
-Student writes their own method to find a user by slug.
+Student writes their own method to find a user by slug. *NOTE* Only applies if `slug` column exists in database table `users`.
 
 ### Comment:
 <pre>
@@ -141,4 +141,15 @@ Student submits pull request with over 3,000 files changed because the `.bundle`
 __Be sure to change both references to 'student' to the correct username.__
 <pre>
 Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
+</pre>
+
+## 10. Manually performing user input validations on username and/or password
+
+### Problem:
+
+Student performs input validations, such as `params[:username] != ''`.
+
+### Comment:
+<pre>
+I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) to perform these checks more easily.
 </pre>
