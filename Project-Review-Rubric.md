@@ -153,3 +153,14 @@ Student performs input validations, such as `params[:username] != ''`.
 <pre>
 I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) to perform these checks more easily.
 </pre>
+
+## 11. Not controlling access to editing tweets
+
+### Problem:
+
+Student allows any logged in user to edit any tweet.
+
+### Comment:
+<pre>
+Shouldn't we confirm the user owns the tweet before allowing them to edit it?
+</pre>
