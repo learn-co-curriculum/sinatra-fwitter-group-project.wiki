@@ -157,7 +157,7 @@ Student performs input validations, such as `params[:username] != ''`.
 
 ### Comment:
 <pre>
-I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) (e.g. `validates_presence_of :username`) to perform these checks more easily.
+I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) (e.g. `validates_presence_of :username`) to perform these types of checks more easily.
 </pre>
 
 ## 11. Not controlling access to editing tweets
