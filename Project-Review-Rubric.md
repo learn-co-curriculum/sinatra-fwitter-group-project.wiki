@@ -98,7 +98,7 @@ Student uses multiple steps to create tweet (content) and associate to user
 The tweet creation and user association can both be accomplished in the same step:
 
 ``` ruby
-@tweet = Tweet.new(content: params[:content], user: current_user)
+@tweet = Tweet.create(content: params[:content], user: current_user)
 ```
 
 or alternatively
