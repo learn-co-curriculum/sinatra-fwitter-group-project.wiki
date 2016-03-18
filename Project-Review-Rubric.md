@@ -108,6 +108,16 @@ or alternatively
 ```
 </pre>
 
+OR (if they used the first approach)
+
+<pre>
+Another way to do this is to make use of the `has_many` relationship on User:
+```
+@tweet = current_user.tweets.create(content: params[:content])
+```
+Both approaches are good, but in some cases you may find this option useful.
+</pre>
+
 ## 7. Open tweet editing
 
 ### Problem:
