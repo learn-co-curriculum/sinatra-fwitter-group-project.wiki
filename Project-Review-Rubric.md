@@ -201,5 +201,6 @@ I would contend that you still want to double check the user's association to th
 Student does not ensure that username is unique when creating a new user (or that slug will be unique).
 
 ### Comment:
-
+<pre>
 This is interesting...wouldn't it be possible to have multiple users with the same username and/or slug? For example '@john smith' and '@john-smith'.
+</pre>
