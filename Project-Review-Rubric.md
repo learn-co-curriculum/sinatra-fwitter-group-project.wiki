@@ -193,3 +193,13 @@ Student may have checked user access in edit action, but does not verify user ow
 <pre>
 I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a POST request than going through an HTML form...
 </pre>
+
+## 14. Not enforcing username uniqueness
+
+### Problem:
+
+Student does not ensure that username is unique when creating a new user (or that slug will be unique).
+
+### Comment:
+
+This is interesting...wouldn't it be possible to have multiple users with the same username and/or slug? For example '@john smith' and '@john-smith'.
