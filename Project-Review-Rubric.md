@@ -181,3 +181,15 @@ Despite defining `current_user` and `logged_in?` helper methods, student authent
 <pre>
 You can use your `logged_in?` helper method here.
 </pre>
+
+## 13. Not checking user id in POST /tweets/:id
+
+### Problem:
+
+Student may have checked user access in edit action, but does not verify user owns tweet when POSTing update request. This could allow any user to update an arbitrary tweet.
+
+### Comment:
+
+<pre>
+I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a POST request than going through an HTML form...
+</pre>
