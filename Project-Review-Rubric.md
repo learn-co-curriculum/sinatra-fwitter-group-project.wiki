@@ -170,3 +170,14 @@ Student allows any logged in user to edit any tweet.
 <pre>
 Shouldn't we confirm the user owns the tweet before allowing them to edit it?
 </pre>
+
+## 12. Referencing `session` object instead of using `logged_in?` helper method
+
+### Problem:
+
+Despite defining `current_user` and `logged_in?` helper methods, student authenticates users by inspecting session object directly in controller actions.
+
+### Comment:
+<pre>
+You can use your `logged_in?` helper method here.
+</pre>
