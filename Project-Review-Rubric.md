@@ -170,18 +170,7 @@ Student performs input validations, such as `params[:username] != ''`.
 I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) (e.g. `validates_presence_of :username`) to perform these types of checks more easily.
 </pre>
 
-## 11. Not controlling access to editing tweets
-
-### Problem:
-
-Student allows any logged in user to edit any tweet.
-
-### Comment:
-<pre>
-Shouldn't we confirm the user owns the tweet before allowing them to edit it?
-</pre>
-
-## 12. Referencing `session` object instead of using `logged_in?` helper method
+## 11. Referencing `session` object instead of using `logged_in?` helper method
 
 ### Problem:
 
@@ -192,7 +181,7 @@ Despite defining `current_user` and `logged_in?` helper methods, student authent
 You can use your `logged_in?` helper method here.
 </pre>
 
-## 13. Not checking user id in POST /tweets/:id
+## 12. Not checking user id in POST /tweets/:id
 
 ### Problem:
 
@@ -204,7 +193,7 @@ Student may have checked user access in edit action, but does not verify user ow
 I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a POST request than going through an HTML form...
 </pre>
 
-## 14. Not enforcing username uniqueness
+## 13. Not enforcing username uniqueness
 
 ### Problem:
 
