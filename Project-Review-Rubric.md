@@ -11,6 +11,12 @@ Student implements all actions in `application_controller`
 <pre>
 This controller is overloaded. Consider separating your concerns by splitting some of these actions into separate controllers (i.e. a users controller and a tweets controller).
 </pre>
+
+### Converse:
+
+<pre>
+Great job splitting your actions among multiple controllers!
+</pre>
 ---
 ## Manually performing user input validations on username and/or password
 
