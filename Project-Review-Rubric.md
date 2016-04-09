@@ -28,6 +28,11 @@ Student performs input validations, such as `params[:username] != ''`.
 <pre>
 I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) (e.g. `validates_presence_of :username`) to perform these types of checks more easily.
 </pre>
+
+### Converse:
+<pre>
+Great job using ActiveRecord model validations!
+</pre>
 ---
 ## Not Memoizing `current_user` in `application_controller.rb`
 
