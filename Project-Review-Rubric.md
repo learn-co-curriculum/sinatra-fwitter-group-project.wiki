@@ -1,5 +1,28 @@
 # Common Code Smells for Fwitter
 
+## Overloading ApplicationController
+
+### Problem: 
+
+Student implements all actions in `application_controller`
+
+### Comment:
+
+<pre>
+This controller is overloaded. Consider separating your concerns by splitting some of these actions into separate controllers (i.e. a users controller and a tweets controller).
+</pre>
+---
+## Manually performing user input validations on username and/or password
+
+### Problem:
+
+Student performs input validations, such as `params[:username] != ''`.
+
+### Comment:
+<pre>
+I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) (e.g. `validates_presence_of :username`) to perform these types of checks more easily.
+</pre>
+---
 ## Not Memoizing `current_user` in `application_controller.rb`
 
 ### Problem: 
@@ -38,44 +61,7 @@ end
 ```
 </pre>
 ---
-## Checking foreign key's to ensure user's are associated with tweets or not using association finder methods.
-
-### Problem: 
-
-The student manually checks `tweet.user_id == current_user.id` instead of only finding tweets for that user.
-
-### Comment:
-
-<pre>
-Prefer to find tweets that are already only associated to the `current_user` than to manually check the `user_id` foreign key of the tweet against the `current_user.id`
-
-```ruby
-tweet = current_user.tweets.find_by(id: params[:id])
-if tweet && tweet.destroy
-  redirect "/tweets"
-else
-  redirect "/tweets/#{tweet.id}"
-end
-```
-
-We're using the association collection method provided by [`has_many`](http://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html#method-i-has_many) to query the user's tweets. 
-
-Note the usage of [`find_by`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find-by) vs [`find`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find). Had we used `find` here, ActiveRecord would raise an error in the event that we could not find a tweet associated with this user. `find_by` will allow this action to fail gracefully, simply returning nil if the user is trying to delete a tweet that they do not have access to. 
-</pre>
----
-## Overloading ApplicationController
-
-### Problem: 
-
-Student implements all actions in `application_controller`
-
-### Comment:
-
-<pre>
-This controller is overloaded. Consider separating your concerns by splitting some of these actions into separate controllers (i.e. a users controller and a tweets controller).
-</pre>
----
-## Multi-step tweet creation
+## Multi-step tweet creation in `post tweets`
 
 ### Problem:
 
@@ -106,7 +92,7 @@ Another way to do this is to make use of the `has_many` relationship on User:
 Both approaches are good, but in some cases you may find this option useful.
 </pre>
 ---
-## Open tweet editing
+## Open tweet editing in `get tweets/:id/edit`
 
 ### Problem:
 
@@ -122,6 +108,31 @@ Shouldn't you verify a tweet belongs to the `current_user` before allowing them 
 If they do perform this check, it might be worth pointing out.
 <pre>
 I don't see a lot of students checking the tweet's user id. Good job!
+</pre>
+---
+## Checking foreign key's in `delete '/tweets/:id/delete'` to ensure user's are associated with tweets or not using association finder methods.
+
+### Problem: 
+
+The student manually checks `tweet.user_id == current_user.id` instead of only finding tweets for that user.
+
+### Comment:
+
+<pre>
+Prefer to find tweets that are already only associated to the `current_user` than to manually check the `user_id` foreign key of the tweet against the `current_user.id`
+
+```ruby
+tweet = current_user.tweets.find_by(id: params[:id])
+if tweet && tweet.destroy
+  redirect "/tweets"
+else
+  redirect "/tweets/#{tweet.id}"
+end
+```
+
+We're using the association collection method provided by [`has_many`](http://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html#method-i-has_many) to query the user's tweets. 
+
+Note the usage of [`find_by`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find-by) vs [`find`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find). Had we used `find` here, ActiveRecord would raise an error in the event that we could not find a tweet associated with this user. `find_by` will allow this action to fail gracefully, simply returning nil if the user is trying to delete a tweet that they do not have access to. 
 </pre>
 ---
 ## Reinventing the `find_by` method
@@ -152,17 +163,6 @@ Student submits pull request with over 3,000 files changed because the `.bundle`
 __Be sure to change both references to 'student' to the correct username.__
 <pre>
 Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
-</pre>
----
-## Manually performing user input validations on username and/or password
-
-### Problem:
-
-Student performs input validations, such as `params[:username] != ''`.
-
-### Comment:
-<pre>
-I think you could use [ActiveRecord validations](https://learn.co/tracks/full-stack-web-development/sinatra/activerecord/user-authentication-in-sinatra) (e.g. `validates_presence_of :username`) to perform these types of checks more easily.
 </pre>
 ---
 ## Referencing `session` object instead of using `logged_in?` helper method
