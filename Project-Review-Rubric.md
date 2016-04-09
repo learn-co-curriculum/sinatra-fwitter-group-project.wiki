@@ -173,7 +173,7 @@ Despite defining `current_user` and `logged_in?` helper methods, student authent
 
 ### Comment:
 <pre>
-You can use your `logged_in?` helper method here.
+You can use your `logged_in?` helper method here, which is preferable to referring to the session object directly.
 </pre>
 ---
 ## Not checking user id in POST /tweets/:id
