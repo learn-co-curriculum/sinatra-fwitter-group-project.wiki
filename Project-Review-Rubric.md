@@ -146,24 +146,6 @@ We're using the association collection method provided by [`has_many`](http://ap
 Note the usage of [`find_by`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find-by) vs [`find`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find). Had we used `find` here, ActiveRecord would raise an error in the event that we could not find a tweet associated with this user. `find_by` will allow this action to fail gracefully, simply returning nil if the user is trying to delete a tweet that they do not have access to. 
 </pre>
 ---
-## Reinventing the `find_by` method
-
-### Problem:
-
-Student writes their own method to find a user by slug. *NOTE* Only applies if `slug` column exists in database table `users`.
-
-### Comment:
-<pre>
-Instead of redefining your own `find_by_slug` method, you can utilize the existing ActiveRecord `find_by` method.
-
-```ruby
-def self.find_by_slug(slug)
-  User.find_by(slug: slug)
-end
-```
-This returns an ActiveRecord::Collection object, allowing you to chain additional ActiveRecord methods.
-</pre>
----
 ## Including `.bundle` directory
 
 ### Problem:
