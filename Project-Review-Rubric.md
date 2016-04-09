@@ -132,7 +132,7 @@ If they do perform this check, it might be worth pointing out.
 I don't see a lot of students checking the tweet's user id. Good job!
 </pre>
 ---
-## Not checking user id in `post /tweets/:id`
+## Not checking user id in `patch /tweets/:id`
 
 ### Problem:
 
