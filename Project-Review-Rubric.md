@@ -1,5 +1,16 @@
 # Common Code Smells for Fwitter
 
+## Referencing `session` object instead of using `logged_in?` helper method
+
+### Problem:
+
+Despite defining `current_user` and `logged_in?` helper methods, student authenticates users by inspecting session object directly in controller actions.
+
+### Comment:
+<pre>
+You can use your `logged_in?` helper method here, which is preferable to referring to the session object directly.
+</pre>
+---
 ## Overloading ApplicationController
 
 ### Problem: 
@@ -121,6 +132,18 @@ If they do perform this check, it might be worth pointing out.
 I don't see a lot of students checking the tweet's user id. Good job!
 </pre>
 ---
+## Not checking user id in `post /tweets/:id`
+
+### Problem:
+
+Student may have checked user access in edit action, but does not verify user owns tweet when POSTing update request. This could allow any user to update an arbitrary tweet.
+
+### Comment:
+
+<pre>
+I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a POST request than going through an HTML form...
+</pre>
+---
 ## Checking foreign key's in `delete '/tweets/:id/delete'` to ensure user's are associated with tweets or not using association finder methods.
 
 ### Problem: 
@@ -145,6 +168,7 @@ We're using the association collection method provided by [`has_many`](http://ap
 
 Note the usage of [`find_by`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find-by) vs [`find`](http://api.rubyonrails.org/classes/ActiveRecord/FinderMethods.html#method-i-find). Had we used `find` here, ActiveRecord would raise an error in the event that we could not find a tweet associated with this user. `find_by` will allow this action to fail gracefully, simply returning nil if the user is trying to delete a tweet that they do not have access to. 
 </pre>
+
 ---
 ## Including `.bundle` directory
 
@@ -156,38 +180,4 @@ Student submits pull request with over 3,000 files changed because the `.bundle`
 __Be sure to change both references to 'student' to the correct username.__
 <pre>
 Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
-</pre>
----
-## Referencing `session` object instead of using `logged_in?` helper method
-
-### Problem:
-
-Despite defining `current_user` and `logged_in?` helper methods, student authenticates users by inspecting session object directly in controller actions.
-
-### Comment:
-<pre>
-You can use your `logged_in?` helper method here, which is preferable to referring to the session object directly.
-</pre>
----
-## Not checking user id in POST /tweets/:id
-
-### Problem:
-
-Student may have checked user access in edit action, but does not verify user owns tweet when POSTing update request. This could allow any user to update an arbitrary tweet.
-
-### Comment:
-
-<pre>
-I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a POST request than going through an HTML form...
-</pre>
----
-## Not enforcing username uniqueness
-
-### Problem:
-
-Student does not ensure that username is unique when creating a new user (or that slug will be unique).
-
-### Comment:
-<pre>
-This is interesting...wouldn't it be possible to have multiple users with the same username and/or slug? For example '@john smith' and '@john-smith'.
 </pre>
