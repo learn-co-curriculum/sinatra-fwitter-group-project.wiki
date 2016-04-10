@@ -126,7 +126,7 @@ Student allows any user to edit an existing tweet.
 
 ### Comment:
 <pre>
-Shouldn't you verify a tweet belongs to the `current_user` (not just that any user is logged in) before allowing them to edit?
+Shouldn't you verify a tweet belongs to the `current_user` (and not just that any user is logged in) before allowing them to edit?
 </pre>
 
 ### Note:
@@ -145,7 +145,7 @@ Student may have checked user access in edit action, but does not verify user ow
 ### Comment:
 
 <pre>
-I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a POST request than going through an HTML form...
+I would contend that you still want to double check the user's association to the tweet here. There are other ways to submit a PATCH/POST request than going through an HTML form...
 </pre>
 ---
 ## Checking foreign key's in `delete '/tweets/:id/delete'` to ensure user's are associated with tweets or not using association finder methods.
