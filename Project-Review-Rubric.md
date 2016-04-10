@@ -190,5 +190,10 @@ Student submits pull request with over 3,000 files changed because the `.bundle`
 ### Comment:
 __Be sure to change both references to 'student' to the correct username.__
 <pre>
-Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
+Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit? You should be able to use these commands (`$` is the prompt):
+```
+$ git rm -r .bundle
+$ git commit -m "Remove bundle directory"
+$ git push
+```
 </pre>
