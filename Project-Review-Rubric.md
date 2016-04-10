@@ -1,6 +1,6 @@
 # Common Code Smells for Fwitter
 
-## Referencing `session` object instead of using `logged_in?` helper method
+## Referencing `session` object instead of using `logged_in?` or `current_user` helper methods
 
 ### Problem:
 
@@ -9,6 +9,10 @@ Despite defining `current_user` and `logged_in?` helper methods, student authent
 ### Comment:
 <pre>
 You can use your `logged_in?` helper method here, which is preferable to referring to the session object directly.
+</pre>
+OR
+<pre>
+Your `current_user` method could be useful here.
 </pre>
 ---
 ## Overloading ApplicationController
