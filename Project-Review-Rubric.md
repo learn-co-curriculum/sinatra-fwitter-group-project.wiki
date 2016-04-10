@@ -87,6 +87,17 @@ end
 ```
 </pre>
 ---
+## Incorrect route `post /tweets/new` for tweet creation
+
+### Problem:
+
+Student posts to incorrect routes `/tweets/new`
+
+### Comment:
+<pre>
+Typically, tweet creation would be posted to `/tweets` instead of `/tweets/new`.
+</pre>
+---
 ## Multi-step tweet creation in `post tweets`
 
 ### Problem:
