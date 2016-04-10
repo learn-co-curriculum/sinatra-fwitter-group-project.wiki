@@ -122,7 +122,7 @@ Student allows any user to edit an existing tweet.
 
 ### Comment:
 <pre>
-Shouldn't you verify a tweet belongs to the `current_user` before allowing them to edit?
+Shouldn't you verify a tweet belongs to the `current_user` (not just that any user is logged in) before allowing them to edit?
 </pre>
 
 ### Note:
