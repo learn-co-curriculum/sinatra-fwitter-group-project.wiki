@@ -1,3 +1,8 @@
+# Deprecated - if you want to update please see https://github.com/learn-co-curriculum/assessment-rubrics
+
+
+
+
 # Common Code Smells for Fwitter
 
 ## Referencing `session` object instead of using `logged_in?` or `current_user` helper methods
